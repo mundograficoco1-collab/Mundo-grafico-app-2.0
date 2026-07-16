@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/ui/UserNotRegisteredError';
@@ -20,6 +20,10 @@ import Wiki from '@/pages/Wiki';
 import ActivityLog from '@/pages/ActivityLog';
 import Admin from '@/pages/Admin';
 import Settings from '@/pages/Settings';
+import Login from '@/pages/Login';
+import Register from '@/pages/Register';
+import ForgotPassword from '@/pages/ForgotPassword';
+import ResetPassword from '@/pages/ResetPassword';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -43,7 +47,7 @@ const AuthenticatedApp = () => {
 
   return (
     <Routes>
-      <Route element={<ProtectedRoute unauthenticatedElement={<PageNotFound />} />}>
+      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
         <Route path="/" element={<Layout><Dashboard /></Layout>} />
         <Route path="/tasks" element={<Layout><Tasks /></Layout>} />
         <Route path="/documents" element={<Layout><Documents /></Layout>} />
@@ -55,6 +59,10 @@ const AuthenticatedApp = () => {
         <Route path="/admin" element={<Layout><Admin /></Layout>} />
         <Route path="/settings" element={<Layout><Settings /></Layout>} />
       </Route>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
