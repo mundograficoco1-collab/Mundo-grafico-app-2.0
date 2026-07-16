@@ -1,0 +1,32 @@
+{
+  "name": "ActivityLog",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string"
+    },
+    "entity_type": {
+      "type": "string"
+    },
+    "entity_id": {
+      "type": "string"
+    },
+    "details": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string",
+      "default": "activity"
+    }
+  },
+  "required": [
+    "user_name",
+    "action"
+  ]
+}

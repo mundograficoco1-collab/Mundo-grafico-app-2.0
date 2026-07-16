@@ -1,0 +1,40 @@
+{
+  "name": "ChatGroup",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "private",
+        "group"
+      ],
+      "default": "group"
+    },
+    "member_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "member_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "avatar_color": {
+      "type": "string",
+      "default": "#6366f1"
+    },
+    "created_by_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "type"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "Document",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "description": "file or folder"
+    },
+    "file_type": {
+      "type": "string",
+      "description": "pdf, word, excel, image, etc"
+    },
+    "file_url": {
+      "type": "string"
+    },
+    "parent_id": {
+      "type": "string",
+      "description": "parent folder id, null for root"
+    },
+    "size": {
+      "type": "number"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "version": {
+      "type": "number",
+      "default": 1
+    },
+    "owner_id": {
+      "type": "string"
+    },
+    "owner_name": {
+      "type": "string"
+    },
+    "access_roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "starred": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "name",
+    "type"
+  ]
+}

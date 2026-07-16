@@ -1,0 +1,39 @@
+{
+  "name": "Role",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "color": {
+      "type": "string",
+      "default": "#6366f1"
+    },
+    "can_manage_users": {
+      "type": "boolean",
+      "default": false
+    },
+    "can_manage_documents": {
+      "type": "boolean",
+      "default": false
+    },
+    "can_manage_contracts": {
+      "type": "boolean",
+      "default": false
+    },
+    "can_manage_tasks": {
+      "type": "boolean",
+      "default": false
+    },
+    "can_view_activity_log": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "name"
+  ]
+}
